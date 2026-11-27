@@ -1,0 +1,676 @@
+/* ==========================================================
+   Body Scent — Premium Minimal Theme
+   ขาว–ครีม–เบจเข้ม / accent ทองบรอนซ์อ่อน
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Thai:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500&display=swap");
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* พื้นหลัง / ข้อความ */
+  --white: #fdfcfa;
+  --cream: #f6f1e9;
+  --cream-deep: #ece4d6;
+  --beige: #c9b8a0;
+  --beige-dark: #7a6a58;
+  --ink: #3a322b;          /* น้ำตาลเข้มนุ่ม แทนสีดำสนิท */
+  --ink-soft: #6b5f53;
+
+  /* accent ทอง/บรอนซ์อ่อน */
+  --accent: #b08d57;
+  --accent-deep: #8f6f3f;
+  --accent-soft: #d9c7a3;
+
+  /* mood — ใช้แตะเป็นจุดเล็กๆ เท่านั้น */
+  --mood-fresh: #3f5e4a;
+  --mood-sweet: #8a6a9e;
+  --mood-confident: #3d4f63;
+  --mood-romance: #c47a7a;
+
+  /* เส้นขอบ */
+  --line: rgba(58, 50, 43, 0.18);
+  --line-strong: rgba(58, 50, 43, 0.55);
+
+  /* ฟอนต์ */
+  --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, "Times New Roman", serif;
+  --font-body: "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+  --font-serif-th: "Noto Serif Thai", "Cormorant Garamond", Georgia, serif;
+
+  /* spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+  --space-7: 9rem;
+
+  --container: 1120px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ---------- Reset / base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+a:hover { color: var(--accent-deep); }
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+:focus-visible {
+  outline: 1px solid var(--accent-deep);
+  outline-offset: 4px;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 400; }
+h3 { font-size: 1.35rem; }
+
+/* ภาษาไทยในหัวข้อ ใช้ serif ไทยให้ดูหรู */
+:lang(th) h1, :lang(th) h2, :lang(th) h3 {
+  font-family: var(--font-display);
+  line-height: 1.45;
+}
+
+p { margin: 0 0 var(--space-2); color: var(--ink-soft); }
+
+.lead {
+  font-family: var(--font-serif-th);
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 2;
+  max-width: 34rem;
+}
+
+.text-center { text-align: center; }
+.text-center .lead { margin-inline: auto; }
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.section { padding-block: var(--space-6); }
+.section--cream { background: var(--cream); }
+.section--deep { background: var(--cream-deep); }
+
+.section-head {
+  margin-bottom: var(--space-5);
+  text-align: center;
+}
+
+/* เส้นทองบางๆ ใต้หัวข้อ */
+.rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: var(--space-3) auto 0;
+  background: var(--accent);
+  border: 0;
+}
+.rule--left { margin-inline: 0; }
+
+hr.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: var(--space-5);
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(253, 252, 250, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.nav a {
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.btn--solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+.btn--solid:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--white);
+}
+
+.btn--sm { padding: 0.55rem 1.4rem; font-size: 0.85rem; }
+
+.link-line {
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.15rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: var(--space-7) var(--space-6);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.hero p { max-width: 30rem; }
+.hero .btn { margin-top: var(--space-3); }
+
+.hero__media {
+  border: 1px solid var(--line);
+  padding: var(--space-2);
+  background: var(--white);
+}
+
+/* ---------- Mood filter ---------- */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.filter__btn {
+  position: relative;
+  padding: 0.4rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.filter__btn:hover { color: var(--ink); }
+
+.filter__btn.is-active,
+.filter__btn[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Mood dot (สีแตะเบาๆ) ---------- */
+.mood-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+[data-mood="fresh"]     { --mood: var(--mood-fresh); }
+[data-mood="sweet"]     { --mood: var(--mood-sweet); }
+[data-mood="confident"] { --mood: var(--mood-confident); }
+[data-mood="romance"]   { --mood: var(--mood-romance); }
+
+[data-mood] .mood-dot { background: var(--mood, var(--accent)); }
+
+/* เส้นสั้นๆ สี mood ใต้หัวข้อ */
+.mood-rule {
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-top: var(--space-1);
+  background: var(--mood, var(--accent));
+}
+
+/* ---------- Product grid / card ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.card__media {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.card:hover .card__media img { transform: scale(1.03); }
+
+.card__body { padding-top: var(--space-3); }
+
+.card__mood {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.card__title {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin-bottom: 0.25rem;
+}
+
+.card__meta {
+  font-size: 0.85rem;
+  color: var(--beige-dark);
+  margin-bottom: var(--space-1);
+}
+
+.card__desc {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-2);
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+  letter-spacing: 0.03em;
+}
+.price small {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--beige-dark);
+  margin-left: 0.15rem;
+}
+
+/* ---------- Mood intro blocks ---------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+}
+
+.mood-item {
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.mood-item:last-child { border-right: 0; }
+.mood-item h3 { margin-bottom: 0.25rem; }
+.mood-item p { font-size: 0.9rem; margin: 0; }
+.mood-item .mood-rule { margin: var(--space-1) auto var(--space-2); }
+
+/* ---------- Forms ---------- */
+input, select, textarea {
+  width: 100%;
+  padding: 0.8rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 0;
+  border-bottom-color: var(--accent-deep);
+}
+label { font-size: 0.85rem; color: var(--ink-soft); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: var(--space-5);
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* ---------- Utilities ---------- */
+.mt-0 { margin-top: 0; }
+.mt-3 { margin-top: var(--space-3); }
+.mt-5 { margin-top: var(--space-5); }
+.mb-0 { margin-bottom: 0; }
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .section { padding-block: var(--space-5); }
+
+  .hero { padding-block: var(--space-6) var(--space-5); }
+  .hero .container {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .mood-grid { grid-template-columns: repeat(2, 1fr); }
+  .mood-item:nth-child(2) { border-right: 0; }
+  .mood-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 0.95rem; }
+  .container { padding-inline: var(--space-2); }
+
+  .site-header .container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    padding-block: 0.8rem;
+  }
+  .nav { gap: var(--space-3); font-size: 0.85rem; }
+
+  .section { padding-block: var(--space-5) var(--space-5); }
+  .section-head { margin-bottom: var(--space-4); }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-2);
+  }
+  .card__desc { display: none; }
+  .card__foot { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  .card__title { font-size: 1.05rem; }
+
+  .filter { gap: var(--space-1) var(--space-3); }
+
+  .btn { width: 100%; }
+  .card__foot .btn { width: auto; }
+
+  .site-footer .container { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================
+   เพิ่มสำหรับ index.html / product.html
+   ========================================================== */
+
+/* Hero เต็มจอ ตัวอักษรกลางหน้า */
+.hero--full {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100svh - 4.5rem);
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.hero--full .container {
+  display: block;
+}
+
+.hero--full h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+  text-wrap: balance;
+  line-height: 1.5;
+}
+
+.hero--full .lead {
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+}
+
+.hero--full .rule { margin-bottom: var(--space-4); }
+
+/* การ์ด mood ที่เป็นลิงก์ */
+a.mood-item {
+  display: block;
+  color: inherit;
+  transition: background 0.4s var(--ease);
+}
+a.mood-item:hover { background: var(--cream); color: inherit; }
+
+.mood-item__th {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--beige-dark);
+}
+
+.mood-item__cta {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+/* หัวหน้าสินค้า */
+.page-head {
+  padding-block: var(--space-6) var(--space-5);
+  text-align: center;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.page-head .lead { margin-inline: auto; }
+
+@media (max-width: 600px) {
+  .hero--full { padding-block: var(--space-5); }
+  .page-head { padding-block: var(--space-5) var(--space-4); }
+}
+
+
+/* ==========================================================
+   เพิ่มสำหรับ order.html / thankyou.html / admin.html
+   ========================================================== */
+
+/* ฟอร์มสั่งซื้อ */
+.form-wrap {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.field { margin-bottom: var(--space-4); }
+
+.field label {
+  display: block;
+  margin-bottom: 0.1rem;
+}
+
+.field textarea {
+  min-height: 3.5rem;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--beige);
+  font-weight: 300;
+}
+
+.field__hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--beige-dark);
+}
+
+.form-actions {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+.form-actions .btn { min-width: 14rem; }
+.form-actions .btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.form-note {
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ตารางออเดอร์ (admin) */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 1rem var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+}
+
+.table th {
+  font-weight: 400;
+  color: var(--beige-dark);
+  background: var(--cream);
+  white-space: nowrap;
+}
+
+.table td { color: var(--ink-soft); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover td { background: var(--cream); }
+.table td:nth-child(5) { white-space: nowrap; color: var(--accent-deep); }
